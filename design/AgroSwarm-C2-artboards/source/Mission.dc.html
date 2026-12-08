@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Планувальник місії — AgroSwarm C2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Fira+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#171B21}
+.m{font-family:'Fira Code',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.lbl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8E97A5;font-weight:500}
+.ib{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #353C47;border-radius:6px;background:#21262E;color:#ADB5C1;cursor:pointer;padding:0;transition:color .15s,border-color .15s}
+.ib:hover{color:#F0F2F5;border-color:#4F5866}
+.btn{height:36px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;border-radius:6px;border:1px solid #424A57;background:#2A3039;color:#F0F2F5;font:500 13px 'Fira Sans',sans-serif;cursor:pointer;transition:background .15s}
+.btn:hover{background:#333a45}
+.row{cursor:pointer;transition:background .15s}.row:hover{background:#282E37}
+button:focus-visible,a:focus-visible{outline:2px solid #A8E33A;outline-offset:2px}
+a{color:#ADB5C1}a:hover{color:#F0F2F5}
+</style>
+</helmet>
+<div style="min-height: 900px; height: 900px; display: flex; flex-direction: column; background: #171B21; color: #F0F2F5; font-family: 'Fira Sans', system-ui, sans-serif; font-size: 13px; overflow: hidden">
+
+<!-- TOP BAR -->
+<header style="height: 48px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 12px 0 0; border-bottom: 1px solid #353C47; background: #1B2027">
+  <div style="width: 56px; height: 48px; display: flex; align-items: center; justify-content: center; border-right: 1px solid #353C47; color: #A8E33A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10 10h4v4h-4l0 -4" /><path d="M10 10l-3.5 -3.5" /><path d="M9.96 6a3.5 3.5 0 1 0 -3.96 3.96" /><path d="M14 10l3.5 -3.5" /><path d="M18 9.96a3.5 3.5 0 1 0 -3.96 -3.96" /><path d="M14 14l3.5 3.5" /><path d="M14.04 18a3.5 3.5 0 1 0 3.96 -3.96" /><path d="M10 14l-3.5 3.5" /><path d="M6 14.04a3.5 3.5 0 1 0 3.96 3.96" /></svg></div>
+  <div style="display: flex; align-items: baseline; gap: 10px">
+    <span style="font-weight: 600; font-size: 14px; letter-spacing: .02em">AgroSwarm C2</span>
+    <span class="m" style="font-size: 11px; color: #8E97A5">ГОСП. «ПОЛТАВА-СХІД» · СЕКТОР 3</span>
+  </div>
+  <div style="flex: 1"></div>
+  <div style="display: flex; align-items: center; gap: 20px; font-size: 12px; color: #ADB5C1">
+    <span style="display: flex; align-items: center; gap: 6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 8h8.5a2.5 2.5 0 1 0 -2.34 -3.24" /><path d="M3 12h15.5a2.5 2.5 0 1 1 -2.34 3.24" /><path d="M4 16h5.5a2.5 2.5 0 1 1 -2.34 3.24" /></svg> <span class="m" style="color: #F0F2F5">3.4 м/с</span> ПнЗх</span>
+    <span style="display: flex; align-items: center; gap: 6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10 13.5a4 4 0 1 0 4 0v-8.5a2 2 0 0 0 -4 0v8.5" /><path d="M10 9l4 0" /></svg> <span class="m" style="color: #F0F2F5">+14°C</span></span>
+    <span style="display: flex; align-items: center; gap: 6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546" /></svg> <span class="m" style="color: #F0F2F5">58%</span></span>
+    <span style="width: 1px; height: 20px; background: #353C47"></span>
+    <span style="display: flex; align-items: center; gap: 6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3.707 6.293l2.586 -2.586a1 1 0 0 1 1.414 0l5.586 5.586a1 1 0 0 1 0 1.414l-2.586 2.586a1 1 0 0 1 -1.414 0l-5.586 -5.586a1 1 0 0 1 0 -1.414" /><path d="M6 10l-3 3l3 3l3 -3" /><path d="M10 6l3 -3l3 3l-3 3" /><path d="M12 12l1.5 1.5" /><path d="M14.5 17a2.5 2.5 0 0 0 2.5 -2.5" /><path d="M15 21a6 6 0 0 0 6 -6" /></svg> RTK <span class="m" style="color: #F0F2F5">FIX · 21</span></span>
+    <span style="display: flex; align-items: center; gap: 6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 18l0 -3" /><path d="M10 18l0 -6" /><path d="M14 18l0 -9" /><path d="M18 18l0 -12" /></svg> Mesh <span class="m" style="color: #F0F2F5">−62 dBm</span></span>
+    <span class="m" style="color: #F0F2F5; font-size: 13px">14:08:42 <span style="color: #8E97A5">EET</span></span>
+  </div>
+  <button class="btn" style="background: #F25C54; border-color: #F25C54; color: #171B21; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M8 13v-7.5a1.5 1.5 0 0 1 3 0v6.5" /><path d="M11 5.5v-2a1.5 1.5 0 1 1 3 0v8.5" /><path d="M14 5.5a1.5 1.5 0 0 1 3 0v6.5" /><path d="M17 7.5a1.5 1.5 0 0 1 3 0v8.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47" /></svg> Аварійна зупинка</button>
+</header>
+
+<div style="flex: 1; min-height: 0; display: flex">
+
+  <!-- RAIL -->
+  <nav aria-label="Розділи" style="width: 56px; flex: none; border-right: 1px solid #353C47; background: #1B2027; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0">
+    <a href="Main.dc.html" aria-label="Оперативна карта" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 18.5l-3 -1.5l-6 3v-13l6 -3l6 3l6 -3v7.5" /><path d="M9 4v13" /><path d="M15 7v5.5" /><path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879" /><path d="M19 18v.01" /></svg></a>
+    <a href="Mission.dc.html" aria-label="Місії" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #2B3520; color: #A8E33A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4" /><path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5" /></svg></a>
+    <a href="Unit.dc.html" aria-label="Техніка" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 15a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M7 15l0 .01" /><path d="M17 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M10.5 17l6.5 0" /><path d="M20 15.2v-4.2a1 1 0 0 0 -1 -1h-6l-2 -5h-6v6.5" /><path d="M18 5h-1a1 1 0 0 0 -1 1v4" /></svg></a>
+    <a href="Alerts.dc.html" aria-label="Журнал подій" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 8px; position: relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg><span style="position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: #F5A524"></span></a>
+    <a href="#" aria-label="Поля" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 8a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M3 11a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M13 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M6.5 9.5l3.5 -3" /><path d="M14 5.5l3 1.5" /><path d="M18.5 10l-2.5 7" /><path d="M13.5 17.5l-7 -5" /></svg></a>
+    <div style="flex: 1"></div>
+    <a href="#" aria-label="Налаштування" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065" /><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></svg></a>
+    <a href="#" aria-label="Оператор" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M9 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M6.168 18.849a4 4 0 0 1 3.832 -2.849h4a4 4 0 0 1 3.834 2.855" /></svg></a>
+  </nav>
+
+    <!-- CONFIG -->
+  <aside style="width: 360px; flex: none; border-right: 1px solid #353C47; background: #21262E; display: flex; flex-direction: column; min-height: 0">
+    <div style="padding: 14px 16px 12px; border-bottom: 1px solid #353C47; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 8px"><a href="Main.dc.html" class="ib" aria-label="Назад до карти" style="width: 28px; height: 28px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 14l-4 -4l4 -4" /><path d="M5 10h11a4 4 0 1 1 0 8h-1" /></svg></a><span style="font-weight: 600; font-size: 15px">Нова місія</span><span class="m" style="font-size: 11px; color: #8E97A5">MSN-0413 · чернетка</span></div>
+      <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; font-size: 11px">
+        <li style="display: flex; flex-direction: column; gap: 6px"><span style="height: 3px; background: #ADB5C1; border-radius: 2px"></span><span style="color: #ADB5C1">1 Поле</span></li>
+        <li style="display: flex; flex-direction: column; gap: 6px"><span style="height: 3px; background: #ADB5C1; border-radius: 2px"></span><span style="color: #ADB5C1">2 Внесення</span></li>
+        <li style="display: flex; flex-direction: column; gap: 6px"><span style="height: 3px; background: #A8E33A; border-radius: 2px"></span><span style="color: #F0F2F5; font-weight: 600">3 Політ</span></li>
+        <li style="display: flex; flex-direction: column; gap: 6px"><span style="height: 3px; background: #353C47; border-radius: 2px"></span><span style="color: #8E97A5">4 Перевірка</span></li>
+      </ol>
+    </div>
+    <div style="flex: 1; overflow: auto; padding: 4px 16px 16px; display: flex; flex-direction: column">
+      <div class="lbl" style="padding: 12px 0 8px">Поле та препарат</div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <label style="display: flex; flex-direction: column; gap: 5px"><span style="font-size: 12px; color: #ADB5C1">Поле</span><span style="height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid #424A57; border-radius: 6px; background: #1B2027"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 8a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M3 11a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M13 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M6.5 9.5l3.5 -3" /><path d="M14 5.5l3 1.5" /><path d="M18.5 10l-2.5 7" /><path d="M13.5 17.5l-7 -5" /></svg><span style="flex: 1">П-09 · кукурудза</span><span class="m" style="color: #8E97A5; font-size: 12px">52.0 га</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 9l6 6l6 -6" /></svg></span></label>
+        <label style="display: flex; flex-direction: column; gap: 5px"><span style="font-size: 12px; color: #ADB5C1">Препарат</span><span style="height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid #424A57; border-radius: 6px; background: #1B2027"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546" /></svg><span style="flex: 1">Гербіцид · бакова суміш №3</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 9l6 6l6 -6" /></svg></span></label>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <label style="display: flex; flex-direction: column; gap: 5px"><span style="font-size: 12px; color: #ADB5C1">Норма внесення</span><span style="height: 36px; display: flex; align-items: center; padding: 0 10px; border: 1px solid #424A57; border-radius: 6px; background: #1B2027"><input class="m" value="10.0" aria-label="Норма внесення, л/га" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: #F0F2F5; font: 13px 'Fira Code'"><span style="color: #8E97A5; font-size: 12px">л/га</span></span></label>
+          <label style="display: flex; flex-direction: column; gap: 5px"><span style="font-size: 12px; color: #ADB5C1">Концентрація</span><span style="height: 36px; display: flex; align-items: center; padding: 0 10px; border: 1px solid #424A57; border-radius: 6px; background: #1B2027"><input class="m" value="2.5" aria-label="Концентрація, %" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: #F0F2F5; font: 13px 'Fira Code'"><span style="color: #8E97A5; font-size: 12px">%</span></span></label>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 5px"><span style="font-size: 12px; color: #ADB5C1">Розмір краплі</span>
+          <div role="radiogroup" aria-label="Розмір краплі" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #424A57; border-radius: 6px; overflow: hidden">
+            <button role="radio" aria-checked="false" style="height: 34px; border: 0; background: #1B2027; color: #ADB5C1; font: 12px 'Fira Sans'; cursor: pointer">Дрібна</button>
+            <button role="radio" aria-checked="true" style="height: 34px; border: 0; border-left: 1px solid #424A57; border-right: 1px solid #424A57; background: #353C47; color: #F0F2F5; font: 500 12px 'Fira Sans'; cursor: pointer">Середня · 250 мкм</button>
+            <button role="radio" aria-checked="false" style="height: 34px; border: 0; background: #1B2027; color: #ADB5C1; font: 12px 'Fira Sans'; cursor: pointer">Крупна</button>
+          </div>
+        </div>
+      </div>
+      <div class="lbl" style="padding: 20px 0 8px">Параметри польоту</div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <label style="display: flex; flex-direction: column; gap: 5px"><span style="font-size: 12px; color: #ADB5C1">Висота над культурою</span><span style="height: 36px; display: flex; align-items: center; padding: 0 10px; border: 1px solid #A8E33A; border-radius: 6px; background: #1B2027"><input class="m" value="3.5" aria-label="Висота, м" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: #F0F2F5; font: 13px 'Fira Code'"><span style="color: #8E97A5; font-size: 12px">м</span></span></label>
+        <label style="display: flex; flex-direction: column; gap: 5px"><span style="font-size: 12px; color: #ADB5C1">Швидкість</span><span style="height: 36px; display: flex; align-items: center; padding: 0 10px; border: 1px solid #424A57; border-radius: 6px; background: #1B2027"><input class="m" value="20" aria-label="Швидкість, км/год" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: #F0F2F5; font: 13px 'Fira Code'"><span style="color: #8E97A5; font-size: 12px">км/год</span></span></label>
+        <label style="display: flex; flex-direction: column; gap: 5px"><span style="font-size: 12px; color: #ADB5C1">Ширина захвату</span><span style="height: 36px; display: flex; align-items: center; padding: 0 10px; border: 1px solid #424A57; border-radius: 6px; background: #1B2027"><input class="m" value="7.0" aria-label="Ширина захвату, м" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: #F0F2F5; font: 13px 'Fira Code'"><span style="color: #8E97A5; font-size: 12px">м</span></span></label>
+        <label style="display: flex; flex-direction: column; gap: 5px"><span style="font-size: 12px; color: #ADB5C1">Перекриття</span><span style="height: 36px; display: flex; align-items: center; padding: 0 10px; border: 1px solid #424A57; border-radius: 6px; background: #1B2027"><input class="m" value="10" aria-label="Перекриття, %" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: #F0F2F5; font: 13px 'Fira Code'"><span style="color: #8E97A5; font-size: 12px">%</span></span></label>
+      </div>
+      <span style="font-size: 11px; color: #8E97A5; margin-top: 6px">Рекомендовано 2.5–4.0 м для середньої краплі при вітрі до 5 м/с.</span>
+      <div class="lbl" style="padding: 20px 0 8px">Буферні зони</div>
+      <div style="display: flex; flex-direction: column; font-size: 12px; border: 1px solid #353C47; border-radius: 6px">
+        <div style="display: flex; justify-content: space-between; padding: 9px 10px"><span style="color: #ADB5C1">Від краю поля</span><span class="m">5 м</span></div>
+        <div style="display: flex; justify-content: space-between; padding: 9px 10px; border-top: 1px solid #353C47"><span style="color: #ADB5C1">Від NFZ (пасіка)</span><span class="m">50 м</span></div>
+        <div style="display: flex; justify-content: space-between; padding: 9px 10px; border-top: 1px solid #353C47"><span style="color: #ADB5C1">Від водойм</span><span class="m">30 м</span></div>
+        <div style="display: flex; justify-content: space-between; padding: 9px 10px; border-top: 1px solid #353C47"><span style="color: #ADB5C1">Від населених пунктів</span><span class="m">300 м</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- PLAN MAP -->
+  <main style="flex: 1; min-width: 0; position: relative; background: #3B424B; overflow: hidden">
+    <svg viewBox="0 0 760 852" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%" role="img" aria-label="План проходів по полю П-09 з розподілом секторів між дронами">
+      <defs>
+        <pattern id="mg" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#434A54" stroke-width="1"></path></pattern>
+        <pattern id="mnfz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#F25C54" stroke-width="1.2" stroke-opacity=".45"></line></pattern>
+        <clipPath id="f09"><polygon points="132,186 600,160 640,628 108,668"></polygon></clipPath>
+      </defs>
+      <rect width="760" height="852" fill="url(#mg)"></rect>
+      <path d="M0 140 L760 128" stroke="#5A636E" stroke-width="10"></path>
+      <polygon points="120,174 614,148 654,640 96,682" fill="#4A525C" stroke="#78828F" stroke-width="1.2"></polygon>
+      <polygon points="132,186 600,160 640,628 108,668" fill="none" stroke="#ADB5C1" stroke-width="1" stroke-dasharray="4 4"></polygon>
+      <g clip-path="url(#f09)">
+        <g stroke="#78828F" stroke-width="1"><path d="M100 196H660M100 210H660M100 224H660M100 238H660M100 252H660M100 266H660M100 280H660M100 294H660M100 308H660M100 322H660M100 336H660M100 350H660M100 364H660M100 378H660M100 392H660M100 406H660M100 420H660M100 434H660M100 448H660M100 462H660M100 476H660M100 490H660M100 504H660M100 518H660M100 532H660M100 546H660M100 560H660M100 574H660M100 588H660M100 602H660M100 616H660M100 630H660M100 644H660M100 658H660"></path></g>
+        <rect x="100" y="160" width="190" height="520" fill="#A8E33A" fill-opacity=".14"></rect>
+        <g stroke="#A8E33A" stroke-opacity=".55" stroke-width="1"><path d="M100 196H290M100 210H290M100 224H290M100 238H290M100 252H290M100 266H290M100 280H290M100 294H290M100 308H290M100 322H290M100 336H290M100 350H290M100 364H290M100 378H290M100 392H290M100 406H290M100 420H290M100 434H290M100 448H290M100 462H290M100 476H290M100 490H290M100 504H290M100 518H290M100 532H290M100 546H290M100 560H290M100 574H290M100 588H290M100 602H290M100 616H290M100 630H290M100 644H290M100 658H290"></path></g>
+        <g stroke="#6E7885" stroke-width="1.2"><path d="M290 150V690M380 150V690M470 150V690M560 150V690"></path></g>
+      </g>
+      <circle cx="610" cy="700" r="64" fill="url(#mnfz)" stroke="#F25C54" stroke-width="1.2" stroke-dasharray="4 4"></circle>
+      <circle cx="610" cy="700" r="114" fill="none" stroke="#F25C54" stroke-opacity=".5" stroke-width="1" stroke-dasharray="2 6"></circle>
+      <!-- entry/exit -->
+      <circle cx="132" cy="196" r="6" fill="#171B21" stroke="#F0F2F5" stroke-width="1.5"></circle>
+      <path d="M132 196 L132 150" stroke="#F0F2F5" stroke-width="1" stroke-dasharray="3 3"></path>
+      <!-- refill point -->
+      <rect x="342" y="118" width="22" height="22" rx="3" fill="#171B21" stroke="#F0F2F5" stroke-width="1.2"></rect>
+      <path d="M353 123v8m-4-4h8" stroke="#F0F2F5" stroke-width="1.2"></path>
+      <g font-family="Fira Code, monospace" font-size="10" fill="#C3CAD3">
+        <text x="120" y="168">П-09 · 52.0 га · кукурудза V6</text>
+        <text x="110" y="184" fill="#ADB5C1">IN</text>
+        <text x="370" y="114" fill="#F0F2F5">ТОЧКА ДОЗАПРАВКИ · Т-03</text>
+        <text x="548" y="836" fill="#F25C54">NFZ + буфер 50 м</text>
+        <text x="148" y="700" fill="#A8E33A">D-C1</text>
+        <text x="300" y="700">D-C2</text>
+        <text x="390" y="700">D-C3</text>
+        <text x="480" y="700">D-C4</text>
+        <text x="570" y="680">D-C5/C6</text>
+        <text x="20" y="128">ДОРОГА Т-1708</text>
+      </g>
+    </svg>
+    <div style="position: absolute; top: 12px; left: 12px; display: flex; gap: 6px">
+      <button class="ib" aria-label="Намалювати контур поля"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M10 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 8a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M3 11a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M13 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M6.5 9.5l3.5 -3" /><path d="M14 5.5l3 1.5" /><path d="M18.5 10l-2.5 7" /><path d="M13.5 17.5l-7 -5" /></svg></button>
+      <button class="ib" aria-label="Редагувати вершини" style="border-color: #A8E33A; color: #A8E33A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M18 9l3 3l-3 3" /><path d="M15 12h6" /><path d="M6 9l-3 3l3 3" /><path d="M3 12h6" /><path d="M9 18l3 3l3 -3" /><path d="M12 15v6" /><path d="M15 6l-3 -3l-3 3" /><path d="M12 3v6" /></svg></button>
+      <button class="ib" aria-label="Додати зону виключення"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M10 10l4 4m0 -4l-4 4" /></svg></button>
+      <button class="ib" aria-label="Виміряти"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M19.875 12c.621 0 1.125 .512 1.125 1.143v5.714c0 .631 -.504 1.143 -1.125 1.143h-15.875a1 1 0 0 1 -1 -1v-5.857c0 -.631 .504 -1.143 1.125 -1.143h15.75" /><path d="M9 12v2" /><path d="M6 12v3" /><path d="M12 12v3" /><path d="M18 12v3" /><path d="M15 12v2" /><path d="M3 3v4" /><path d="M3 5h18" /><path d="M21 3v4" /></svg></button>
+      <span style="width: 1px; background: #353C47; margin: 4px 4px"></span>
+      <div style="height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid #353C47; border-radius: 6px; background: #21262E; font-size: 12px; color: #ADB5C1">Напрям проходів <span class="m" style="color: #F0F2F5">92°</span></div>
+      <div style="height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid #353C47; border-radius: 6px; background: #21262E; font-size: 12px; color: #ADB5C1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 8h8.5a2.5 2.5 0 1 0 -2.34 -3.24" /><path d="M3 12h15.5a2.5 2.5 0 1 1 -2.34 3.24" /><path d="M4 16h5.5a2.5 2.5 0 1 1 -2.34 3.24" /></svg> <span class="m" style="color: #F0F2F5">3.4 м/с · 315°</span></div>
+    </div>
+    <div style="position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 6px">
+      <button class="ib" aria-label="Збільшити"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 5l0 14" /><path d="M5 12l14 0" /></svg></button>
+      <button class="ib" aria-label="Зменшити"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12l14 0" /></svg></button>
+    </div>
+    <div style="position: absolute; left: 12px; right: 12px; bottom: 12px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: #353C47; border: 1px solid #353C47; border-radius: 6px; overflow: hidden">
+      <div style="background: #21262E; padding: 10px 12px"><div class="lbl" style="font-size: 10px">Площа обробки</div><div class="m" style="font-size: 16px; margin-top: 3px">49.6 <span style="font-size: 11px; color: #8E97A5">га</span></div></div>
+      <div style="background: #21262E; padding: 10px 12px"><div class="lbl" style="font-size: 10px">Проходів</div><div class="m" style="font-size: 16px; margin-top: 3px">142</div></div>
+      <div style="background: #21262E; padding: 10px 12px"><div class="lbl" style="font-size: 10px">Довжина маршруту</div><div class="m" style="font-size: 16px; margin-top: 3px">71.3 <span style="font-size: 11px; color: #8E97A5">км</span></div></div>
+      <div style="background: #21262E; padding: 10px 12px"><div class="lbl" style="font-size: 10px">Розчин</div><div class="m" style="font-size: 16px; margin-top: 3px">496 <span style="font-size: 11px; color: #8E97A5">л</span></div></div>
+      <div style="background: #21262E; padding: 10px 12px"><div class="lbl" style="font-size: 10px">Дозаправок / борт</div><div class="m" style="font-size: 16px; margin-top: 3px">3</div></div>
+      <div style="background: #21262E; padding: 10px 12px"><div class="lbl" style="font-size: 10px">Тривалість</div><div class="m" style="font-size: 16px; margin-top: 3px; color: #A8E33A">1:18 <span style="font-size: 11px; color: #8E97A5">год</span></div></div>
+    </div>
+  </main>
+
+  <!-- SWARM + CHECKS -->
+  <aside style="width: 340px; flex: none; border-left: 1px solid #353C47; background: #21262E; display: flex; flex-direction: column; min-height: 0">
+    <div style="flex: 1; overflow: auto">
+      <div style="padding: 14px 16px 8px; display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 600; font-size: 14px">Розподіл рою</span><span style="font-size: 12px; color: #ADB5C1; display: flex; align-items: center; gap: 6px">Рій C · 6 бортів <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 9l6 6l6 -6" /></svg></span></div>
+      <div style="display: grid; grid-template-columns: 52px 1fr 56px 44px; gap: 8px; padding: 0 16px 6px" class="lbl"><span>Борт</span><span>Сектор</span><span>Площа</span><span>АКБ</span></div>
+      <div class="m" style="display: flex; flex-direction: column; font-size: 12px">
+        <div style="display: grid; grid-template-columns: 52px 1fr 56px 44px; gap: 8px; align-items: center; padding: 8px 16px 8px 13px; border-top: 1px solid #2C323B; border-left: 3px solid #A8E33A; background: #282E37"><span style="color: #A8E33A">D-C1</span><span>S1 · захід</span><span>9.1</span><span>98</span></div>
+        <div style="display: grid; grid-template-columns: 52px 1fr 56px 44px; gap: 8px; align-items: center; padding: 8px 16px; border-top: 1px solid #2C323B"><span>D-C2</span><span>S2</span><span>8.3</span><span>97</span></div>
+        <div style="display: grid; grid-template-columns: 52px 1fr 56px 44px; gap: 8px; align-items: center; padding: 8px 16px; border-top: 1px solid #2C323B"><span>D-C3</span><span>S3</span><span>8.4</span><span>99</span></div>
+        <div style="display: grid; grid-template-columns: 52px 1fr 56px 44px; gap: 8px; align-items: center; padding: 8px 16px; border-top: 1px solid #2C323B"><span>D-C4</span><span>S4</span><span>8.4</span><span>96</span></div>
+        <div style="display: grid; grid-template-columns: 52px 1fr 56px 44px; gap: 8px; align-items: center; padding: 8px 16px; border-top: 1px solid #2C323B"><span>D-C5</span><span>S5 · північ</span><span>7.9</span><span style="color: #F5A524">88</span></div>
+        <div style="display: grid; grid-template-columns: 52px 1fr 56px 44px; gap: 8px; align-items: center; padding: 8px 16px; border-top: 1px solid #2C323B; border-bottom: 1px solid #2C323B"><span>D-C6</span><span>S5 · південь</span><span>7.5</span><span>97</span></div>
+      </div>
+      <div style="padding: 10px 16px 0; display: flex; gap: 8px"><button class="btn" style="flex: 1; height: 32px; font-size: 12px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /></svg> Перерозподілити</button><button class="btn" style="flex: 1; height: 32px; font-size: 12px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 5l0 14" /><path d="M5 12l14 0" /></svg> Додати борт</button></div>
+
+      <div style="padding: 20px 16px 8px; display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 600; font-size: 14px">Передпольотна перевірка</span><span class="m" style="font-size: 11px; color: #8E97A5">7 / 8</span></div>
+      <ul style="list-style: none; margin: 0; padding: 0 16px; display: flex; flex-direction: column; gap: 2px; font-size: 12px">
+        <li style="display: flex; gap: 10px; align-items: center; padding: 6px 0"><span style="color: #ADB5C1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M9 12l2 2l4 -4" /></svg></span><span style="flex: 1">Геозону та NFZ завантажено на борти</span></li>
+        <li style="display: flex; gap: 10px; align-items: center; padding: 6px 0"><span style="color: #ADB5C1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M9 12l2 2l4 -4" /></svg></span><span style="flex: 1">RTK FIX на всіх бортах</span><span class="m" style="color: #8E97A5">±2 см</span></li>
+        <li style="display: flex; gap: 10px; align-items: center; padding: 6px 0"><span style="color: #ADB5C1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M9 12l2 2l4 -4" /></svg></span><span style="flex: 1">Вітер у межах норми</span><span class="m" style="color: #8E97A5">3.4 ≤ 5</span></li>
+        <li style="display: flex; gap: 10px; align-items: center; padding: 6px 0"><span style="color: #ADB5C1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M9 12l2 2l4 -4" /></svg></span><span style="flex: 1">Прогноз опадів на 3 год</span><span class="m" style="color: #8E97A5">0 мм</span></li>
+        <li style="display: flex; gap: 10px; align-items: center; padding: 6px 0"><span style="color: #ADB5C1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M9 12l2 2l4 -4" /></svg></span><span style="flex: 1">Прошивка однакова</span><span class="m" style="color: #8E97A5">v4.2.1</span></li>
+        <li style="display: flex; gap: 10px; align-items: center; padding: 6px 0"><span style="color: #ADB5C1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M9 12l2 2l4 -4" /></svg></span><span style="flex: 1">Пасічника сповіщено за 24 год</span></li>
+        <li style="display: flex; gap: 10px; align-items: center; padding: 6px 0"><span style="color: #ADB5C1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M9 12l2 2l4 -4" /></svg></span><span style="flex: 1">Заправник Т-03 на точці</span></li>
+        <li style="display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; margin-top: 4px; border: 1px solid #5E4A22; border-radius: 6px; background: #2C2719"><span style="color: #F5A524"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 9v4" /><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0" /><path d="M12 16h.01" /></svg></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span>D-C5: заряд АКБ 88% нижче порогу 90%</span><span style="color: #ADB5C1">Сектор S5 буде скорочено або потрібна заміна АКБ</span></span></li>
+      </ul>
+    </div>
+    <div style="padding: 12px 16px; border-top: 1px solid #353C47; display: flex; flex-direction: column; gap: 8px">
+      <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #ADB5C1; cursor: pointer"><input type="checkbox" style="accent-color: #A8E33A; width: 16px; height: 16px; margin: 0">Підтверджую попередження та беру відповідальність</label>
+      <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px">
+        <button class="btn">Зберегти</button>
+        <button class="btn" style="background: #A8E33A; border-color: #A8E33A; color: #171B21; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 4v16l13 -8l-13 -8" /></svg> Запустити місію</button>
+      </div>
+    </div>
+  </aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

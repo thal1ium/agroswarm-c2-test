@@ -1,0 +1,184 @@
+/*
+ * Weather module tokens (W4) and shared classes. Loaded only with the module.
+ * The radar has its own blue scale so it never collides with the accent or the
+ * signal colours; amber and red still mean alerts only.
+ */
+:root {
+  --wx-1: #3e7cb8; /* weak 0.5–4 mm/h · 45% */
+  --wx-2: #4b9be0; /* moderate 4–16 · 60% */
+  --wx-3: #8fc6f5; /* heavy 16–50 · 80% */
+  --wx-4: #c3a6f7; /* extreme 50+ · 100%, hail core */
+  --wx-hatch: rgb(23 27 33 / 0.7);
+  --wx-window-bg: rgb(245 165 36 / 0.12);
+  --wx-window-fill: rgb(245 165 36 / 0.3);
+  --wx-critical-bg: rgb(242 92 84 / 0.1);
+  --wx-critical-line: #6b302d;
+}
+
+/* ── top bar chip ──────────────────────────── */
+.wx-chip {
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--c-text-2);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.wx-chip[data-level='warning'] {
+  border-color: var(--c-warning-line);
+  background: var(--c-warning-bg);
+  color: var(--c-warning);
+}
+.wx-chip[data-level='critical'] {
+  border-color: var(--wx-critical-line);
+  background: var(--wx-critical-bg);
+  color: var(--c-critical);
+}
+
+/* ── decision box (W1 / W4) ───────────────── */
+.wx-decision {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--c-warning-line);
+  border-radius: var(--r-md);
+  background: var(--c-warning-bg);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+.wx-decision[data-level='critical'] {
+  border-color: var(--wx-critical-line);
+  background: var(--wx-critical-bg);
+}
+.wx-decision__left {
+  text-align: right;
+  color: var(--c-warning);
+}
+.wx-decision[data-level='critical'] .wx-decision__left {
+  color: var(--c-critical);
+}
+.wx-decision__left .label {
+  display: block;
+  font-size: 10px;
+  color: inherit;
+}
+.wx-decision__left .mono {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* ── level labels ──────────────────────────── */
+.wx-level[data-level='warning'] {
+  color: var(--c-warning);
+}
+.wx-level[data-level='critical'] {
+  color: var(--c-critical);
+}
+
+/* ── hazard window mini-track ─────────────── */
+.wx-track {
+  position: relative;
+  height: 14px;
+  background: var(--c-chrome);
+  border-radius: 3px;
+}
+.wx-track__win {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border: 1px solid var(--c-warning);
+  border-radius: 3px;
+  background: var(--wx-window-fill);
+}
+.wx-track__now {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 1px;
+  background: var(--c-text);
+}
+
+/* ── probability bar ───────────────────────── */
+.wx-prob {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--c-line);
+  overflow: hidden;
+}
+.wx-prob > i {
+  display: block;
+  height: 100%;
+  background: var(--c-text);
+}
+
+/* ── radar legend swatches ────────────────── */
+.wx-scale {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+}
+.wx-scale i {
+  height: 8px;
+}
+.wx-scale i:nth-child(1) {
+  background: var(--wx-1);
+  opacity: 0.75;
+}
+.wx-scale i:nth-child(2) {
+  background: var(--wx-2);
+}
+.wx-scale i:nth-child(3) {
+  background: var(--wx-3);
+}
+.wx-scale i:nth-child(4) {
+  background: var(--wx-4);
+}
+
+/* ── switch (auto-protection) ─────────────── */
+.wx-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+.wx-switch input {
+  appearance: none;
+  width: 28px;
+  height: 16px;
+  margin: 0;
+  flex: none;
+  border-radius: 8px;
+  border: 1px solid var(--c-line-strong);
+  background: var(--c-chrome);
+  position: relative;
+  cursor: pointer;
+  transition: background var(--dur-fast);
+}
+.wx-switch input::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c-text-2);
+  transition: transform var(--dur-fast);
+}
+.wx-switch input:checked {
+  background: var(--c-raised);
+  border-color: var(--c-text-2);
+}
+.wx-switch input:checked::after {
+  transform: translateX(12px);
+  background: var(--c-text);
+}

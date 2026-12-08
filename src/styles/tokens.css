@@ -1,0 +1,61 @@
+/*
+ * AgroSwarm C2 — design tokens.
+ * Colour follows the 60/30/10 rule:
+ *   60  base      — app background, map ground, chrome
+ *   30  surfaces  — panels, lines, text
+ *   10  accent    — selected object, primary action, active mission progress ONLY
+ * Signal colours (warning / critical) live outside the rule and appear in alerts only.
+ * No gradients, no shadows: depth comes from surface tone and 1px lines.
+ */
+:root {
+  /* 60 · base */
+  --c-bg: #171b21;
+  --c-chrome: #1b2027;
+  --c-map: #3b424b; /* map plane: lighter than panels */
+
+  /* 30 · surfaces & text */
+  --c-panel: #21262e;
+  --c-raised: #2a3039;
+  --c-hover: #282e37;
+  --c-line-soft: #2c323b;
+  --c-line: #353c47;
+  --c-line-strong: #424a57;
+  --c-line-max: #4f5866;
+  --c-text: #f0f2f5;
+  --c-text-2: #adb5c1;
+  --c-text-3: #8e97a5;
+
+  /* 10 · accent */
+  --c-accent: #a8e33a;
+  --c-on-accent: #171b21;
+  --c-accent-bg: #2b3520;
+
+  /* signal */
+  --c-warning: #f5a524;
+  --c-warning-bg: #2c2719;
+  --c-warning-line: #5e4a22;
+  --c-critical: #f25c54;
+
+  /* type */
+  --font-sans: 'Fira Sans', system-ui, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, monospace;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 14px;
+  --fs-xl: 20px;
+
+  /* shape & space */
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --topbar-h: 48px;
+  --rail-w: 56px;
+
+  --dur-fast: 150ms;
+
+  /* floating panels over the map: frosted, mostly opaque so text stays legible */
+  --glass-bg: rgb(30 35 43 / 0.8);
+  --glass-blur: 16px;
+  --glass-gap: 12px;
+}
